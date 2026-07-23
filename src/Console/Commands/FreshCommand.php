@@ -47,24 +47,6 @@ class FreshCommand extends BaseFreshCommand
             return (int) $result;
         }
 
-        // Now that all databases have been dropped, run migrations for each
-        // refreshable connection.
-        foreach ($connections as $connection) {
-            $this->newLine();
-            $this->components->info("Migrating connection: {$connection}");
-
-            $this->call('migrate', array_filter([
-                '--database' => $connection,
-                '--path' => $this->option('path'),
-                '--realpath' => $this->option('realpath'),
-                '--schema-path' => $this->option('schema-path'),
-                '--force' => true,
-                '--step' => $this->option('step'),
-                '--seed' => $this->option('seed'),
-                '--seeder' => $this->option('seeder'),
-            ]));
-        }
-
         return 0;
     }
 }
