@@ -29,6 +29,10 @@ class FreshCommand extends BaseFreshCommand
             $this->newLine();
             $this->components->info("Refreshing connection: {$connection}");
 
+            // --force is intentionally hardcoded to true for both sub-commands.
+            // The parent FreshCommand already invoked ConfirmableTrait and the
+            // user confirmed (or --force was explicitly passed). Prompting again
+            // for every refreshable connection would be poor UX.
             $this->call('db:wipe', array_filter([
                 '--database' => $connection,
                 '--drop-views' => $this->option('drop-views'),
