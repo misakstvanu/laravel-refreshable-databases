@@ -37,16 +37,7 @@ class FreshCommand extends BaseFreshCommand
             ]));
         }
 
-        // Run the parent command, which drops and migrates the default (or
-        // --database) connection.
-        $result = parent::handle();
-
-        // If the parent command was aborted (e.g. user refused confirmation in
-        // production), do not proceed with the refreshable connections.
-        if ($result !== 0 && $result !== null) {
-            return (int) $result;
-        }
-
-        return 0;
+        // Run the parent command, which drops the default and migrates
+        return parent::handle();
     }
 }
